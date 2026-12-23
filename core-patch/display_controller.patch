@@ -1,0 +1,60 @@
+--- /home/stevesavan/LEDMatrix/src/display_controller.py.bak-1798053903	2026-12-23 14:25:03.408591877 -0500
++++ /home/stevesavan/LEDMatrix/src/display_controller.py	2026-12-23 14:25:03.453349885 -0500
+@@ -4518,6 +4518,12 @@
+                         applied = True
+                     logger.debug("Plugin %s notified of config change%s", _pid,
+                                  "" if applied else " (deferred: plugin busy)")
++                    if applied:
++                        # Bring the dispatch maps in line immediately for a
++                        # plugin whose `.modes` is enabled-toggle-driven
++                        # (see _resync_plugin_modes), instead of only on the
++                        # next full registration/restart.
++                        self._resync_plugin_modes(_pid, _plugin)
+                 except Exception as e:
+                     logger.error("Error in plugin %s config change handler: %s", _pid, e, exc_info=True)
+ 
+@@ -4536,6 +4542,44 @@
+         self._plugin_accepts_display_mode.pop(plugin_id, None)
+         return display_modes
+ 
++    def _resync_plugin_modes(self, plugin_id: str, plugin_instance: Any) -> None:
++        """After a live config-change hot-reload, bring the dispatch maps
++        (available_modes/plugin_modes/mode_to_plugin_id/plugin_display_modes)
++        in line with plugin_instance.modes, if the plugin defines that
++        attribute -- instead of waiting for a full re-registration/restart.
++
++        A plugin that does not define `.modes` is left untouched entirely;
++        manifest.json's static list keeps governing it exactly as before.
++        This mirrors the same add/remove bookkeeping _register_loaded_plugin
++        and _unregister_plugin already do for the modes list.
++        """
++        new_modes = list(getattr(plugin_instance, 'modes', None) or [])
++        if not new_modes:
++            return
++        old_modes = self.plugin_display_modes.get(plugin_id, [])
++        if new_modes == old_modes:
++            return
++        for mode in old_modes:
++            if mode not in new_modes:
++                if mode in self.available_modes:
++                    self.available_modes.remove(mode)
++                self.plugin_modes.pop(mode, None)
++                self.mode_to_plugin_id.pop(mode, None)
++        for mode in new_modes:
++            if mode not in self.available_modes:
++                self.available_modes.append(mode)
++            self.plugin_modes[mode] = plugin_instance
++            self.mode_to_plugin_id[mode] = plugin_id
++        self.plugin_display_modes[plugin_id] = new_modes
++        self._plugin_accepts_display_mode.pop(plugin_id, None)
++        logger.info("Resynced modes for plugin %s after config change: %s -> %s",
++                    plugin_id, old_modes, new_modes)
++        if getattr(self, 'on_demand_active', False):
++            try:
++                self._populate_on_demand_modes_from_plugin()
++            except Exception as e:
++                logger.debug("On-demand mode resync skipped for %s: %s", plugin_id, e)
++
+     def _unregister_plugin(self, plugin_id: str, action: str = 'Disabled',
+                            unload: bool = True) -> None:
+         """Remove a plugin's modes, config subscription and instance, then

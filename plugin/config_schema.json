@@ -1,0 +1,388 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "schedule": {
+      "type": "object",
+      "description": "Schedule: recent and upcoming games configuration",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the WJC games in the display rotation"
+        },
+        "days_back": {
+          "type": "number",
+          "default": 10,
+          "minimum": 0,
+          "maximum": 60,
+          "title": "Days Back",
+          "description": "How many days back to look for a team's most recent completed game."
+        },
+        "days_ahead": {
+          "type": "number",
+          "default": 10,
+          "minimum": 0,
+          "maximum": 60,
+          "title": "Days Ahead",
+          "description": "How many days ahead to look for a team's next scheduled game."
+        },
+        "item_gap": {
+          "type": "integer",
+          "default": 40,
+          "minimum": 0,
+          "maximum": 200,
+          "description": "Blank pixels between cards"
+        },
+        "element_gap": {
+          "type": "integer",
+          "default": 16,
+          "minimum": 0,
+          "maximum": 200,
+          "description": "Extra blank pixels after each card"
+        },
+        "show_records": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show each team's record (W-L-T) under its logo. Logos shrink to make room."
+        },
+        "frame_hold": {
+          "type": "integer",
+          "default": 2,
+          "minimum": 1,
+          "maximum": 10,
+          "description": "Scroll speed: screen refreshes each frame is held for (higher is slower)."
+        },
+        "pixels_per_frame": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0.1,
+          "maximum": 5,
+          "description": "Pixels the strip moves per effective frame. Fractional values (e.g. 1.5) are supported for finer speed control. Higher is faster."
+        },
+        "show_recent": {
+          "type": "boolean",
+          "default": true,
+          "title": "Show Recent",
+          "description": "Show completed games (and games waiting on a score)."
+        },
+        "show_upcoming": {
+          "type": "boolean",
+          "default": true,
+          "title": "Show Upcoming",
+          "description": "Show future games."
+        },
+        "show_opponent_records": {
+          "type": "boolean",
+          "default": true,
+          "title": "Show Opponent Records",
+          "description": "Also show records for opponents that aren't one of your tracked teams."
+        },
+        "show_other_today": {
+          "type": "boolean",
+          "default": true,
+          "title": "Show Other Games: Today",
+          "description": "Show untracked teams' games happening today."
+        },
+        "show_other_yesterday": {
+          "type": "boolean",
+          "default": true,
+          "title": "Show Other Games: Yesterday",
+          "description": "Show untracked teams' results from yesterday."
+        },
+        "max_duration_seconds": {
+          "type": "number",
+          "default": 600,
+          "minimum": 10,
+          "maximum": 1200,
+          "description": "Safety cap on how long the cards page can stay on screen before being forced to switch, in case content runs unusually long."
+        },
+        "show_team_can": {
+          "type": "boolean",
+          "default": true,
+          "title": "Show Canada",
+          "description": "Show games involving Canada."
+        },
+        "show_team_usa": {
+          "type": "boolean",
+          "default": true,
+          "title": "Show USA",
+          "description": "Show games involving USA."
+        },
+        "show_team_swe": {
+          "type": "boolean",
+          "default": true,
+          "title": "Show Sweden",
+          "description": "Show games involving Sweden."
+        },
+        "show_team_fin": {
+          "type": "boolean",
+          "default": true,
+          "title": "Show Finland",
+          "description": "Show games involving Finland."
+        },
+        "show_team_cze": {
+          "type": "boolean",
+          "default": true,
+          "title": "Show Czechia",
+          "description": "Show games involving Czechia."
+        },
+        "show_team_sui": {
+          "type": "boolean",
+          "default": true,
+          "title": "Show Switzerland",
+          "description": "Show games involving Switzerland."
+        },
+        "show_team_ger": {
+          "type": "boolean",
+          "default": true,
+          "title": "Show Germany",
+          "description": "Show games involving Germany."
+        },
+        "show_team_lat": {
+          "type": "boolean",
+          "default": true,
+          "title": "Show Latvia",
+          "description": "Show games involving Latvia."
+        },
+        "show_team_svk": {
+          "type": "boolean",
+          "default": true,
+          "title": "Show Slovakia",
+          "description": "Show games involving Slovakia."
+        },
+        "show_team_nor": {
+          "type": "boolean",
+          "default": true,
+          "title": "Show Norway",
+          "description": "Show games involving Norway."
+        }
+      }
+    },
+    "standings": {
+      "type": "object",
+      "description": "Standings configuration",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the standings in the display rotation"
+        },
+        "only_divisions_playing_today": {
+          "type": "boolean",
+          "default": true,
+          "title": "Only Show Divisions Playing Today",
+          "description": "Hide a division's standings unless it has a game on today's schedule."
+        },
+        "show_as_of": {
+          "type": "boolean",
+          "default": true,
+          "title": "Show As-Of",
+          "description": "Show an as-of date if data has not refreshed within 24 hours."
+        },
+        "body_font": {
+          "type": "string",
+          "default": "8x13.bdf",
+          "description": "Font for team names and records"
+        },
+        "rank_font": {
+          "type": "string",
+          "default": "texgyre-27.bdf",
+          "description": "Font for rank numbers and division names"
+        },
+        "item_gap": {
+          "type": "integer",
+          "default": 24,
+          "minimum": 0,
+          "maximum": 200,
+          "description": "Blank pixels between cards"
+        },
+        "element_gap": {
+          "type": "integer",
+          "default": 12,
+          "minimum": 0,
+          "maximum": 200,
+          "description": "Extra blank pixels after each card"
+        },
+        "frame_hold": {
+          "type": "integer",
+          "default": 1,
+          "minimum": 1,
+          "maximum": 10,
+          "description": "Scroll speed: higher is slower."
+        },
+        "pixels_per_frame": {
+          "type": "number",
+          "default": 1.2,
+          "minimum": 0.1,
+          "maximum": 5,
+          "description": "Pixels the strip moves per effective frame. Fractional values (e.g. 1.5) are supported for finer speed control. Higher is faster."
+        },
+        "max_duration_seconds": {
+          "type": "number",
+          "default": 600,
+          "minimum": 10,
+          "maximum": 1200,
+          "description": "Safety cap on how long the standings page can stay on screen before being forced to switch, in case content runs unusually long."
+        },
+        "show_group_a": {
+          "type": "boolean",
+          "default": true,
+          "title": "Show Group A",
+          "description": "Include Group A in the standings rotation."
+        },
+        "show_group_b": {
+          "type": "boolean",
+          "default": true,
+          "title": "Show Group B",
+          "description": "Include Group B in the standings rotation."
+        }
+      }
+    },
+    "team_schedule": {
+      "type": "object",
+      "title": null,
+      "description": "A team's full schedule -- past results and upcoming games -- in one continuous scroll.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": true,
+          "title": "Enabled",
+          "description": "Show the Team Schedule page (a team's full past results and upcoming games in one scroll)."
+        },
+        "show_day_monday": {
+          "type": "boolean",
+          "default": true,
+          "title": "Show on Monday",
+          "description": "Display the Team Schedule page on Mondays."
+        },
+        "show_day_tuesday": {
+          "type": "boolean",
+          "default": true,
+          "title": "Show on Tuesday",
+          "description": "Display the Team Schedule page on Tuesdays."
+        },
+        "show_day_wednesday": {
+          "type": "boolean",
+          "default": true,
+          "title": "Show on Wednesday",
+          "description": "Display the Team Schedule page on Wednesdays."
+        },
+        "show_day_thursday": {
+          "type": "boolean",
+          "default": true,
+          "title": "Show on Thursday",
+          "description": "Display the Team Schedule page on Thursdays."
+        },
+        "show_day_friday": {
+          "type": "boolean",
+          "default": true,
+          "title": "Show on Friday",
+          "description": "Display the Team Schedule page on Fridays."
+        },
+        "show_day_saturday": {
+          "type": "boolean",
+          "default": true,
+          "title": "Show on Saturday",
+          "description": "Display the Team Schedule page on Saturdays."
+        },
+        "show_day_sunday": {
+          "type": "boolean",
+          "default": true,
+          "title": "Show on Sunday",
+          "description": "Display the Team Schedule page on Sundays."
+        },
+        "item_gap": {
+          "type": "integer",
+          "default": 40,
+          "title": "Item Gap",
+          "description": "Pixels between each game card."
+        },
+        "element_gap": {
+          "type": "integer",
+          "default": 16,
+          "title": "Element Gap",
+          "description": "Pixels between elements within a card."
+        },
+        "pixels_per_frame": {
+          "type": "number",
+          "default": 1.2,
+          "title": "Scroll Speed (px/frame)",
+          "description": "How many pixels the strip moves per frame."
+        },
+        "frame_hold": {
+          "type": "integer",
+          "default": 1,
+          "title": "Frame Hold",
+          "description": "Frames to hold between scroll steps."
+        },
+        "max_duration_seconds": {
+          "type": "number",
+          "default": 600,
+          "title": "Max Duration (seconds)",
+          "description": "Safety cap on how long one pass can run."
+        },
+        "show_team_can": {
+          "type": "boolean",
+          "default": true,
+          "title": "Show Canada",
+          "description": "Show games involving Canada."
+        },
+        "show_team_usa": {
+          "type": "boolean",
+          "default": true,
+          "title": "Show USA",
+          "description": "Show games involving USA."
+        },
+        "show_team_swe": {
+          "type": "boolean",
+          "default": true,
+          "title": "Show Sweden",
+          "description": "Show games involving Sweden."
+        },
+        "show_team_fin": {
+          "type": "boolean",
+          "default": true,
+          "title": "Show Finland",
+          "description": "Show games involving Finland."
+        },
+        "show_team_cze": {
+          "type": "boolean",
+          "default": true,
+          "title": "Show Czechia",
+          "description": "Show games involving Czechia."
+        },
+        "show_team_sui": {
+          "type": "boolean",
+          "default": true,
+          "title": "Show Switzerland",
+          "description": "Show games involving Switzerland."
+        },
+        "show_team_ger": {
+          "type": "boolean",
+          "default": true,
+          "title": "Show Germany",
+          "description": "Show games involving Germany."
+        },
+        "show_team_lat": {
+          "type": "boolean",
+          "default": true,
+          "title": "Show Latvia",
+          "description": "Show games involving Latvia."
+        },
+        "show_team_svk": {
+          "type": "boolean",
+          "default": true,
+          "title": "Show Slovakia",
+          "description": "Show games involving Slovakia."
+        },
+        "show_team_nor": {
+          "type": "boolean",
+          "default": true,
+          "title": "Show Norway",
+          "description": "Show games involving Norway."
+        }
+      }
+    }
+  }
+}
