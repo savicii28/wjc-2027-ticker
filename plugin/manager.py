@@ -438,6 +438,21 @@ class Wjc2027TickerPlugin(BasePlugin):
         self._cards_mtime = mtime
         if cards == self._cards_list and self.cards_scroll.cached_image:
             return False
+        # A live score/period change lands here as a changed cards list while
+        # the strip is already mid-scroll. clear_cache() below also zeroes
+        # scroll_position/total_distance_scrolled, which would snap the
+        # marquee back to the start on every refresh -- worse than the stale
+        # score it is fixing. Save the position here (only when a strip was
+        # actually on screen) and restore it after the rebuild in
+        # _cards_build_strip() -- the same preserve-across-rebuild approach
+        # the scoreboard plugins use via SportsLiveScrollMixin.
+        if self.cards_scroll.cached_image:
+            self._cards_preserve_scroll = (
+                self.cards_scroll.scroll_position,
+                self.cards_scroll.total_distance_scrolled,
+            )
+        else:
+            self._cards_preserve_scroll = None
         self._cards_list = cards
         self.cards_scroll.clear_cache()
         return True
@@ -755,6 +770,17 @@ class Wjc2027TickerPlugin(BasePlugin):
         self._cards_apply_scroll_speed()
         self.cards_scroll.create_scrolling_image(
             items, item_gap=self.cards_item_gap, element_gap=self.cards_element_gap)
+        preserve = getattr(self, "_cards_preserve_scroll", None)
+        self._cards_preserve_scroll = None
+        if preserve is not None:
+            saved_position, saved_distance = preserve
+            # update_scroll_position() clamps scroll_position to the new
+            # total_scroll_width on the very next frame if the rebuilt strip
+            # came out narrower (e.g. a score losing a digit), so no clamping
+            # is needed here.
+            self.cards_scroll.scroll_position = saved_position
+            self.cards_scroll.total_distance_scrolled = saved_distance
+            self.cards_scroll.scroll_complete = False
         self._cards_cycle_complete = False
         return True
 

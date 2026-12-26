@@ -22,7 +22,12 @@ def derive_status(ev):
         return "final", ""
     if not s or "pre-game" in sl:
         return "upcoming", ""
-    return "live", s
+    # formattedTime already carries the real period+clock ("1st 14:27") for
+    # a live game. The raw status field is just a generic state marker
+    # ("In-Progress") with no period/clock detail -- that is what the card
+    # was showing before this fix.
+    period = str(ev.get("formattedTime") or "").strip() or s
+    return "live", period
 
 def load_team_divisions():
     try:
