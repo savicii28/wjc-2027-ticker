@@ -634,7 +634,13 @@ class Wjc2027TickerPlugin(BasePlugin):
         status = c.get("status")
         if status == "final":
             dl = self._cards_day_label(c)
-            lines = [("FINAL", 8, GOLD), ("%s-%s" % (c.get("away_score"), c.get("home_score")), 12, WHITE), (dl, 8, GREY)]
+            final_text = (c.get("period") or "FINAL").strip() or "FINAL"
+            max_w = int(self.config.get("cards_location_max_width", 96))
+            while final_text and self._width(final_text, self._cards_font(8)) > max_w:
+                final_text = final_text[:-1]
+            if not final_text:
+                final_text = "FINAL"
+            lines = [(final_text, 8, GOLD), ("%s-%s" % (c.get("away_score"), c.get("home_score")), 12, WHITE), (dl, 8, GREY)]
         elif status == "live":
             dl = self._cards_day_label(c)
             period_text = (c.get("period") or "LIVE").strip() or "LIVE"

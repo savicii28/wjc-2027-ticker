@@ -54,6 +54,11 @@ def main():
                 "rw": rw, "l": l, "otw": otw, "otl": otl,
                 "pts": api_pts,
             })
+    # Bell Media's API returns teams in whatever order it feels like --
+    # sort each group by points (descending), then regulation wins, then
+    # overtime wins, matching standard IIHF tiebreak order.
+    for k in by_key:
+        by_key[k].sort(key=lambda t: (-t["pts"], -t["rw"], -t["otw"]))
     divisions = [{"key": k, "teams": by_key[k]} for k in sorted(by_key.keys())]
     out = {"divisions": divisions, "updated": datetime.now(timezone.utc).isoformat()}
     tmp_path = str(OUT_PATH) + ".tmp"

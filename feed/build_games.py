@@ -19,6 +19,12 @@ def derive_status(ev):
     s = str(ev.get("status") or "").strip()
     sl = s.lower()
     if "final" in sl:
+        # formattedTime carries "Final (OT)" / "Final (SO)" for a game that
+        # didn't end in regulation, just "Final" otherwise -- surface that
+        # instead of always returning a bare "final" with no detail.
+        ft = str(ev.get("formattedTime") or "").strip()
+        if "(ot)" in ft.lower() or "(so)" in ft.lower():
+            return "final", ft.upper()
         return "final", ""
     if not s or "pre-game" in sl:
         return "upcoming", ""
